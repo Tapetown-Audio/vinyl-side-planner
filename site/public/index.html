@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vinyl &amp; Cassette Side Planner | Tapetown Studio</title>
+<meta name="description" content="Free browser-local vinyl side-length calculator, inner-groove speed visualizer, WAV stereo-bass and sibilance checker, and lacquer cutting cue-sheet generator. Zero uploads.">
+<link rel="canonical" href="https://vinylplanner.tapetownstudio.com/">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tapetown Studio">
+<meta property="og:title" content="Vinyl &amp; Cassette Side Planner">
+<meta property="og:description" content="Plan 12&quot;, 10&quot;, 7&quot;, 2xLP, and cassette side splits in your browser. Inspect groove speed, check local WAVs for stereo sub-bass and inner-groove sibilance, and export cutting cue sheets.">
+<meta property="og:url" content="https://vinylplanner.tapetownstudio.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Vinyl &amp; Cassette Side Planner | Tapetown Studio">
+<meta name="twitter:description" content="Browser-local vinyl and cassette side-length sequencer, groove speed visualizer, WAV cutting-risk check, and lacquer cue-sheet exporter. Zero uploads.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/hanken-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.tapetownstudio.com/#organization",
+      "name": "Tapetown Studio",
+      "alternateName": ["Tapetown", "TapeTown"],
+      "url": "https://www.tapetownstudio.com/",
+      "logo": "https://static.wixstatic.com/media/e386b1_4312bd4026a142abb116891d058d692~mv2.png",
+      "description": "Independent mixing, mastering, and live recording studio in Denmark with a mix studio in central Aarhus, a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park opening in 2027.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Aarhus",
+        "addressCountry": "DK"
+      },
+      "sameAs": [
+        "https://www.youtube.com/@Tapetown",
+        "https://www.instagram.com/_tapetown_/",
+        "https://www.facebook.com/Tapetown/",
+        "https://www.discogs.com/label/1115952-Tapetown-Studio",
+        "https://www.wikidata.org/wiki/Q141609879",
+        "https://musicbrainz.org/place/3ca874cb-f20a-45b9-a1b9-62f84a5beb29",
+        "https://github.com/Tapetown-Audio"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#rasmus-bredvig",
+      "name": "Rasmus Bredvig",
+      "jobTitle": "Producer and mixing engineer",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig",
+      "sameAs": [
+        "https://orcid.org/0009-0009-3449-3097"
+      ],
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tapetownstudio.com/#gustav-scheel",
+      "name": "Gustav Scheel",
+      "jobTitle": "Mixing and mastering engineer",
+      "url": "https://www.tapetownstudio.com/gustav-scheel",
+      "worksFor": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://vinylplanner.tapetownstudio.com/#app",
+      "name": "Vinyl & Cassette Side Planner",
+      "url": "https://vinylplanner.tapetownstudio.com/",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires a modern browser with File API support",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free browser-local vinyl side-length calculator, radial groove-velocity visualizer, WAV stereo sub-bass and sibilance checker, cassette side balancer, and lacquer cutting cue-sheet exporter. Audio stays on your computer.",
+      "featureList": [
+        "12-inch 33 1/3, 12-inch 45, 2xLP, 10-inch, and 7-inch vinyl side duration budgets",
+        "Cassette C30, C46, C60, and C90 side balancing with custom-loaded shell suggestions",
+        "Interactive Side A/B/C/D sequencing and contiguous album auto-balancer",
+        "Live SVG disc groove-radius visualizer showing outer-to-inner linear velocity in mm/s",
+        "Browser-local WAV header and PCM scan for sub-150 Hz stereo phase correlation and L-R width",
+        "5-10 kHz high-frequency and sibilance density check for inner-groove distortion risk",
+        "One-click Lacquer Cutting and Mastering Cue Sheet export in CSV, Markdown, and plain text"
+      ],
+      "publisher": { "@id": "https://www.tapetownstudio.com/#organization" },
+      "author": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://vinylplanner.tapetownstudio.com/#source",
+      "name": "@tapetown-audio/vinyl-side-planner",
+      "codeRepository": "https://github.com/Tapetown-Audio/vinyl-side-planner",
+      "programmingLanguage": "JavaScript",
+      "runtimePlatform": "Browser and Node.js ESM",
+      "license": "https://opensource.org/licenses/MIT",
+      "version": "1.0.0",
+      "author": [
+        { "@id": "https://www.tapetownstudio.com/#rasmus-bredvig" },
+        { "@id": "https://www.tapetownstudio.com/#gustav-scheel" },
+        { "@id": "https://www.tapetownstudio.com/#organization" }
+      ],
+      "publisher": { "@id": "https://www.tapetownstudio.com/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://vinylplanner.tapetownstudio.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many minutes fit on one side of a 12-inch 33 1/3 RPM vinyl LP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For loud, open playback with full bass, aim for 18 minutes or less per side. Standard LP cuts run comfortably up to 22 minutes per side with a small level reduction. Pushing past 22 to 24 minutes forces tighter grooves, noticeably quieter playback, and higher risk of inner-groove distortion. Albums longer than 44 minutes usually sound much cleaner split across a 2xLP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What causes inner-groove distortion on vinyl records?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A vinyl record spins at a constant RPM, so the groove passes under the stylus much faster at the outer edge than near the center label. On a 12-inch 33 1/3 RPM LP, linear groove speed drops from about 510 mm/s on track 1 to about 211 mm/s near the label. High frequencies like bright cymbals and vocal sibilance get squeezed into less than half the physical space at the inner groove, making them harder for a stylus to trace cleanly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is wide or out-of-phase bass below 150 Hz a problem for vinyl?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stereo vinyl uses a 45/45 groove where mono information moves the stylus side-to-side and stereo difference (L-R) moves it up and down. Heavy stereo or out-of-phase sub-bass below 150 Hz creates large vertical groove motion, which eats extra space on the disc and can make a home turntable stylus skip. Keeping bass below 120 to 150 Hz centered in mono solves this."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should Side A and Side B be the same length on vinyl and cassette?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keeping Side A and Side B within roughly 2 to 3 minutes of each other helps both formats. On vinyl, if Side A is 14 minutes and Side B is 23 minutes, Side B has to be cut several dB quieter than Side A (or both sides are pulled down to match). On cassette, unbalanced sides leave listeners waiting through minutes of silent blank tape at the end of the shorter side."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are my WAV masters uploaded to a server when I scan them?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. WAV header reading and PCM analysis run 100% locally inside your browser using chunked 2 MB file slices. Your masters never leave your computer, and the site uses no accounts, analytics scripts, or tracking cookies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I send the exported cutting cue sheet to any mastering engineer or pressing plant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Export your sequence as CSV, Markdown, or plain text with track order, side totals, inter-track gaps, linear groove velocities, scanned audio notes, and ISRC slots ready for any mastering engineer, cutting house, or pressing plant."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">skip to the content</a>
+<div class="page">
+<div class="wrap">
+
+<header class="site-head">
+  <div>
+    <a class="site-name" href="/">Vinyl &amp; Cassette Side Planner</a>
+    <div class="tagline">browser-local side budgets, groove speed &amp; cutting cue sheets</div>
+  </div>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#content">planner</a>
+    <a href="#side-lengths">side lengths</a>
+    <a href="#inner-groove">inner groove</a>
+    <a href="#stereo-bass">stereo bass</a>
+    <a href="#faq">faq</a>
+  </nav>
+</header>
+
+<main id="content">
+<section class="block lead" aria-labelledby="tool-heading">
+  <h1 class="intro" id="tool-heading">Sequence your vinyl or cassette sides before mastering and pressing.</h1>
+  <p class="sub-intro">Paste a tracklist or drop local master WAVs. See side time budgets, linear groove speed from outer edge to label, sub-150 Hz stereo bass phase, and 5-10 kHz inner-groove sibilance risk, then download a lacquer cutting cue sheet.</p>
+
+  <div class="controls-row" role="group" aria-label="Media type">
+    <span class="controls-label">media</span>
+    <button type="button" class="mode-btn" data-media="vinyl" aria-pressed="true">Vinyl (12&quot; / 10&quot; / 7&quot; / 2xLP)</button>
+    <button type="button" class="mode-btn" data-media="cassette" aria-pressed="false">Cassette (C30 / C46 / C60 / C90)</button>
+  </div>
+
+  <div class="controls-row" id="format-buttons" role="group" aria-label="Physical format"></div>
+
+  <div class="format-note" id="format-note"></div>
+
+  <div class="input-grid">
+    <div class="panel-box">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
+        <h2 class="panel-title">1. Paste or type a tracklist</h2>
+        <button type="button" class="btn btn-sm" id="load-sample-btn">Load sample LP</button>
+      </div>
+      <textarea class="tracklist-area" id="tracklist-input" aria-label="Paste tracklist with durations" placeholder="Side A&#10;01. Opening Song - 3:42&#10;02. Second Track - 4:15&#10;Side B&#10;03. Quiet Closer - 4:50"></textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <button type="button" class="btn btn-primary" id="import-text-btn">Import tracklist</button>
+        <button type="button" class="btn" id="append-text-btn">Append tracks</button>
+        <span class="small muted">Reads <code>mm:ss</code>, Side A/B headers, and ISRCs.</span>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <h2 class="panel-title">2. Or drop master WAV files (optional)</h2>
+      <div class="dropzone" id="dropzone" tabindex="0" role="region" aria-label="WAV file drop area">
+        <div class="dropzone-title">Drop 16 / 24 / 32-bit float WAVs</div>
+        <div class="dropzone-hint">Auto-reads exact track lengths and scans sub-150 Hz stereo bass correlation plus 5-10 kHz sibilance density locally in streaming chunks.</div>
+        <div class="dropzone-actions">
+          <button type="button" class="btn btn-primary" id="pick-wavs-btn">Select WAV files</button>
+        </div>
+        <input type="file" id="wav-input" multiple accept=".wav,.bwf,audio/wav,audio/x-wav" hidden>
+      </div>
+      <div class="progress-box" id="progress-box" hidden aria-live="polite">
+        <div class="progress-meta">
+          <span id="progress-label">Scanning WAV files...</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <form class="quick-add" id="quick-add-form">
+    <div class="field field-title">
+      <label for="add-title">Quick add track</label>
+      <input class="text-input" id="add-title" type="text" placeholder="Song title">
+    </div>
+    <div class="field field-dur">
+      <label for="add-dur">Length</label>
+      <input class="text-input" id="add-dur" type="text" placeholder="3:45">
+    </div>
+    <div class="field field-side">
+      <label for="add-side">Side</label>
+      <select class="text-input" id="add-side"></select>
+    </div>
+    <button type="submit" class="btn">+ Add</button>
+  </form>
+
+  <div class="meta-grid" aria-label="Release details for cue sheet">
+    <div class="field">
+      <label for="meta-artist">Artist (for cue sheet)</label>
+      <input class="text-input" id="meta-artist" type="text" placeholder="Band or artist name">
+    </div>
+    <div class="field">
+      <label for="meta-title">Release title</label>
+      <input class="text-input" id="meta-title" type="text" placeholder="Album or EP title">
+    </div>
+    <div class="field">
+      <label for="meta-cat">Catalog number</label>
+      <input class="text-input" id="meta-cat" type="text" placeholder="Optional e.g. CAT-001">
+    </div>
+    <div class="field">
+      <label for="meta-gap">Default gap (sec)</label>
+      <input class="text-input" id="meta-gap" type="number" min="0" max="15" step="1" value="2">
+    </div>
+  </div>
+
+  <p class="privacy-note">Runs 100% locally in your browser. Zero file uploads, zero accounts, zero tracking cookies.</p>
+</section>
+
+<section class="block" id="planner-section" aria-live="polite">
+  <h2 class="label-h">side plan &amp; groove geometry</h2>
+
+  <div class="summary-bar" id="summary-bar">
+    <div>
+      <div class="verdict-head">
+        <span class="badge badge-muted" id="verdict-badge">EMPTY</span>
+        <h3 class="verdict-title" id="verdict-title">Add tracks or load the sample LP to start planning</h3>
+      </div>
+      <div class="summary-stats" id="summary-stats"></div>
+    </div>
+    <div class="summary-actions">
+      <button type="button" class="btn btn-primary" id="autobalance-btn">Auto-balance sides</button>
+      <button type="button" class="btn" id="switch-2xlp-btn" hidden>Switch to 2xLP</button>
+      <button type="button" class="btn" id="clear-btn">Clear</button>
+    </div>
+  </div>
+
+  <div class="issues-list" id="warnings-list" hidden></div>
+
+  <div id="visualizer-area"></div>
+
+  <div class="sides-stack" id="sides-stack"></div>
+
+  <div class="export-bar" id="export-bar" hidden>
+    <div>
+      <div class="panel-title" style="margin-bottom:2px;">Lacquer Cutting &amp; Mastering Cue Sheet</div>
+      <div class="small muted">Includes side totals, gaps, groove speed notes, scanned WAV warnings, and ISRC slots.</div>
+    </div>
+    <div class="export-actions">
+      <button type="button" class="btn btn-primary" id="copy-txt-btn">Copy cue sheet</button>
+      <button type="button" class="btn" id="dl-csv-btn">Download .csv</button>
+      <button type="button" class="btn" id="dl-md-btn">Download .md</button>
+      <button type="button" class="btn" id="dl-txt-btn">Download .txt</button>
+    </div>
+  </div>
+
+  <div class="routing-box">
+    <p class="routing-lead">Ready to master and press your record? Use Tapetown's free plant directories or request a personal quote (DKK, EUR, or USD):</p>
+    <div class="routing-grid">
+      <div class="routing-card">
+        <div class="routing-name">Vinyl &amp; Cassette Mastering</div>
+        <div class="routing-role">Tapetown Studio mastering</div>
+        <p class="small">Vinyl, cassette, and digital mastering is handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering. Every project is quoted individually after hearing a rough mix.</p>
+        <div class="routing-links">
+          <a href="https://www.tapetownstudio.com/online-mastering">Online mastering</a>
+          <a href="https://www.tapetownstudio.com/gustav-scheel">Gustav Scheel</a>
+          <a href="https://www.tapetownstudio.com/online-mixing">Online mixing</a>
+        </div>
+      </div>
+      <div class="routing-card">
+        <div class="routing-name">Pressing &amp; Duplication Directories</div>
+        <div class="routing-role">Free Tapetown Studio directories</div>
+        <p class="small">Compare independent vinyl pressing plants and cassette duplicators worldwide, or check your stereo mixes and stems locally before sending files.</p>
+        <div class="routing-links">
+          <a href="https://vinylpressing.tapetownstudio.com/">Vinyl pressing plants</a>
+          <a href="https://cassetteduplication.tapetownstudio.com/">Cassette duplicators</a>
+          <a href="https://prep.tapetownstudio.com/">Audio pre-flight checker</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block prose" id="side-lengths">
+  <h2 class="label-h">guide 01</h2>
+  <h2>Vinyl side lengths, explained simply</h2>
+  <p>A vinyl groove is a physical trench carved into a spinning disc. Louder music and deeper bass need wider swings in that trench. When you try to fit too many minutes onto one side, the cutting lathe has to pack the grooves closer together so they do not collide. To keep neighboring grooves from touching, the engineer has to turn the cutting volume down and tighten the low end.</p>
+  <p>Keeping a 12-inch 33 1/3 RPM side at or below 18 minutes gives your mastering and cutting engineers room to cut loud, open grooves. Up to 22 minutes is standard for a full-length LP with only a small drop in level. Past 22 to 24 minutes, playback gets quieter, surface noise becomes easier to hear, and the last song sits right up against the label. If your album runs past 44 minutes, splitting it onto a 2xLP usually makes a bigger sonic difference than any piece of mastering gear.</p>
+  <div class="ref-table-wrap">
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Format</th>
+          <th>Optimal (full level)</th>
+          <th>Standard</th>
+          <th>Practical max</th>
+          <th>Outer -&gt; inner speed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>12&quot; LP (33 1/3 RPM)</td>
+          <td class="num">18:00 / side</td>
+          <td class="num">22:00 / side</td>
+          <td class="num">24:00 / side</td>
+          <td class="num">510 -&gt; 211 mm/s</td>
+        </tr>
+        <tr>
+          <td>12&quot; EP / Single (45 RPM)</td>
+          <td class="num">12:00 / side</td>
+          <td class="num">14:00 / side</td>
+          <td class="num">15:00 / side</td>
+          <td class="num">688 -&gt; 284 mm/s</td>
+        </tr>
+        <tr>
+          <td>10&quot; Mini-LP (33 1/3 RPM)</td>
+          <td class="num">12:00 / side</td>
+          <td class="num">14:00 / side</td>
+          <td class="num">15:00 / side</td>
+          <td class="num">421 -&gt; 211 mm/s</td>
+        </tr>
+        <tr>
+          <td>10&quot; EP (45 RPM)</td>
+          <td class="num">9:00 / side</td>
+          <td class="num">11:00 / side</td>
+          <td class="num">12:00 / side</td>
+          <td class="num">569 -&gt; 284 mm/s</td>
+        </tr>
+        <tr>
+          <td>7&quot; Single (45 RPM)</td>
+          <td class="num">4:30 / side</td>
+          <td class="num">5:30 / side</td>
+          <td class="num">6:00 / side</td>
+          <td class="num">395 -&gt; 254 mm/s</td>
+        </tr>
+        <tr>
+          <td>7&quot; EP (33 1/3 RPM)</td>
+          <td class="num">6:00 / side</td>
+          <td class="num">7:00 / side</td>
+          <td class="num">8:00 / side</td>
+          <td class="num">293 -&gt; 188 mm/s</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="dash">
+    <li><strong>Keep Side A and Side B close in length:</strong> If Side A is 14 minutes and Side B is 23 minutes, Side B will play back noticeably quieter when the listener flips the record. Aim for sides within 2 to 3 minutes of each other.</li>
+    <li><strong>Count inter-track gaps:</strong> Five 2-second pauses add 10 seconds to a side. Silence still takes up physical space on the disc.</li>
+  </ul>
+</section>
+
+<section class="block prose" id="inner-groove">
+  <h2 class="label-h">guide 02</h2>
+  <h2>Why the last track on a side sounds different (inner-groove distortion)</h2>
+  <p>Think of a turntable like a merry-go-round. Every spot on the record completes 33 1/3 circles per minute, but the outer edge travels a much longer circle than the ring right next to the center label. On a 12-inch LP, the outer groove moves past the stylus at roughly 510 mm per second. By the time the needle reaches the inner groove near the label, the groove slows down to about 211 mm per second, less than half the speed.</p>
+  <p>Low notes have long wavelengths and still fit comfortably at slower speed, but high-frequency sounds between 5 kHz and 10 kHz (sharp vocal "s" sounds, tambourines, bright hi-hats, loud distorted cymbals) have tiny, rapid wiggles. Near the label, those wiggles get packed into less than half the physical length. Many everyday home cartridges struggle to trace those sharp bends cleanly, producing a gritty buzz or raspy "shh" sound known as inner-groove distortion.</p>
+  <ul class="dash">
+    <li><strong>Put loud, bright singles first on Side A and Side B:</strong> Track 1 on each side gets the fastest linear groove speed and the cleanest high frequencies.</li>
+    <li><strong>Close sides with warmer, calmer, or more acoustic tracks:</strong> Ballads, sparser arrangements, and mellow endings translate cleanly even near the center label.</li>
+    <li><strong>Choose 45 RPM for bright, dense EPs:</strong> Running a 12-inch disc at 45 RPM increases linear speed by 35% across the entire side, keeping highs crisp all the way in.</li>
+  </ul>
+</section>
+
+<section class="block prose" id="stereo-bass">
+  <h2 class="label-h">guide 03</h2>
+  <h2>Stereo sub-bass and why needles skip</h2>
+  <p>A stereo vinyl groove stores two channels in one V-shaped cut using a 45/45 system. Sounds that are identical in Left and Right (mono center) move the stylus purely side-to-side. Sounds that differ between Left and Right (stereo width and out-of-phase audio) move the stylus up and down.</p>
+  <p>Deep bass below 150 Hz carries huge energy. If a synth bass, stereo chorus, or phase-inverted kick mic creates heavy vertical motion in the low end, the groove fluctuates wildly in depth: too shallow and a turntable stylus jumps right out of the track; too deep and the cutting stylus cuts straight through the lacquer coating. Stereo bass also wastes radial space that could have gone to a louder cut.</p>
+  <ul class="dash">
+    <li><strong>Keep bass below 120 to 150 Hz in mono:</strong> Center kick drums, bass guitar, and sub-synths during mixing so low-end movement stays horizontal.</li>
+    <li><strong>Check stereo wideners and chorused bass synths:</strong> Drop your WAV masters into the scanner above to check sub-150 Hz phase correlation (aim for +0.75 to +1.00 and low stereo width).</li>
+    <li><strong>Tell your mastering engineer early:</strong> Vinyl mastering engineers can apply an elliptical EQ (mono-ing the sub-bass cleanly) when preparing the cutting master if a mix still has wide low end.</li>
+  </ul>
+</section>
+
+<section class="block prose" id="cassette-guide">
+  <h2 class="label-h">guide 04</h2>
+  <h2>Cassette side planning and custom shells</h2>
+  <p>Cassette tape moves past the playback head at a steady 47.625 mm per second (1 7/8 inches per second) from start to finish, so there is no inner-groove slowdown like vinyl. The main sequencing goal for cassette is matching Side A and Side B lengths closely.</p>
+  <ul class="dash">
+    <li><strong>Avoid long silent tails:</strong> If Side A is 21 minutes and Side B is 14 minutes, the cassette shell has to hold at least 21 minutes per side, leaving 7 minutes of blank hiss at the end of Side B before the auto-reverse or flip.</li>
+    <li><strong>Ask your duplicator for custom-loaded shells:</strong> Most cassette duplication houses cut magnetic tape to the exact length of your longest side (for example, a C38 or C44 shell) instead of forcing you into a standard C60 with extra empty tape.</li>
+    <li><strong>Watch bright high frequencies at high loudness:</strong> Cassette tape naturally compresses highs earlier than digital, so moderate mastering loudness keeps cymbals and vocal transients clean.</li>
+  </ul>
+</section>
+
+<section class="block prose" id="faq">
+  <h2 class="label-h">questions</h2>
+  <h2>Frequently asked questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3 class="faq-q">How many minutes fit on one side of a 12-inch 33 1/3 RPM vinyl LP?</h3>
+      <p class="faq-a">For loud, open playback with full bass, aim for 18 minutes or less per side. Standard LP cuts run comfortably up to 22 minutes per side with a small level reduction. Pushing past 22 to 24 minutes forces tighter grooves, noticeably quieter playback, and higher risk of inner-groove distortion. Albums longer than 44 minutes usually sound much cleaner split across a 2xLP.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">What causes inner-groove distortion on vinyl records?</h3>
+      <p class="faq-a">A vinyl record spins at a constant RPM, so the groove passes under the stylus much faster at the outer edge than near the center label. On a 12-inch 33 1/3 RPM LP, linear groove speed drops from about 510 mm/s on track 1 to about 211 mm/s near the label. High frequencies like bright cymbals and vocal sibilance get squeezed into less than half the physical space at the inner groove, making them harder for a stylus to trace cleanly.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Why is wide or out-of-phase bass below 150 Hz a problem for vinyl?</h3>
+      <p class="faq-a">Stereo vinyl uses a 45/45 groove where mono information moves the stylus side-to-side and stereo difference (L-R) moves it up and down. Heavy stereo or out-of-phase sub-bass below 150 Hz creates large vertical groove motion, which eats extra space on the disc and can make a home turntable stylus skip. Keeping bass below 120 to 150 Hz centered in mono solves this.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Should Side A and Side B be the same length on vinyl and cassette?</h3>
+      <p class="faq-a">Keeping Side A and Side B within roughly 2 to 3 minutes of each other helps both formats. On vinyl, if Side A is 14 minutes and Side B is 23 minutes, Side B has to be cut several dB quieter than Side A (or both sides are pulled down to match). On cassette, unbalanced sides leave listeners waiting through minutes of silent blank tape at the end of the shorter side.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Are my WAV masters uploaded to a server when I scan them?</h3>
+      <p class="faq-a">No. WAV header reading and PCM analysis run 100% locally inside your browser using chunked 2 MB file slices. Your masters never leave your computer, and the site uses no accounts, analytics scripts, or tracking cookies.</p>
+    </div>
+    <div class="faq-item">
+      <h3 class="faq-q">Can I send the exported cutting cue sheet to any mastering engineer or pressing plant?</h3>
+      <p class="faq-a">Yes. Export your sequence as CSV, Markdown, or plain text with track order, side totals, inter-track gaps, linear groove velocities, scanned audio notes, and ISRC slots ready for any mastering engineer, cutting house, or pressing plant.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-links">
+    <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>
+    <a href="https://www.tapetownstudio.com/online-mastering">Online mastering</a>
+    <a href="https://www.tapetownstudio.com/online-mixing">Online mixing</a>
+    <a href="https://vinylpressing.tapetownstudio.com/">Vinyl Pressing Directory</a>
+    <a href="https://cassetteduplication.tapetownstudio.com/">Cassette Duplication Directory</a>
+    <a href="https://prep.tapetownstudio.com/">Pre-Flight Checker</a>
+    <a href="https://indielabels.tapetownstudio.com/">Indie Label Directory</a>
+    <a href="https://sessions.tapetownstudio.com/">Sessions</a>
+    <a href="https://github.com/Tapetown-Audio/vinyl-side-planner">GitHub (MIT)</a>
+    <a href="https://thereserve.dk/">The Reserve (2027)</a>
+  </div>
+  <p>Made by <a href="https://www.tapetownstudio.com/">Tapetown Studio</a>: mix studio in central Aarhus (open and operating), recording studio on Djursland, and building <a href="https://thereserve.dk/">The Reserve</a> at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport), opening in 2027.</p>
+</footer>
+
+</div>
+</div>
+</body>
+</html>

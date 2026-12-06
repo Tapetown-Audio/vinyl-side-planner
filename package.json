@@ -1,0 +1,12 @@
+{
+  "name": "vinyl-side-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-local Vinyl & Cassette Side Planner (vinylplanner.tapetownstudio.com) and reusable @tapetown-audio/vinyl-side-planner ESM library.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test packages/core/test/vinyl-side-planner.test.js",
+    "build": "node site/build.mjs",
+    "dev": "node site/build.mjs && python3 -m http.server 8789 --directory site/public"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "@tapetown-audio/vinyl-side-planner",
+  "version": "1.0.0",
+  "description": "Zero-dependency vinyl (12/10/7 inch, 33 1/3 & 45 RPM, 1xLP/2xLP) and cassette side-length sequencer, linear groove-velocity model, browser-local WAV cutting-risk inspector, and lacquer cue-sheet exporter by Tapetown Studio.",
+  "author": {
+    "name": "Tapetown Studio (Rasmus Bredvig & Gustav Scheel)",
+    "url": "https://www.tapetownstudio.com/"
+  },
+  "contributors": [
+    {
+      "name": "Rasmus Bredvig",
+      "url": "https://www.tapetownstudio.com/rasmus-bredvig"
+    },
+    {
+      "name": "Gustav Scheel",
+      "url": "https://www.tapetownstudio.com/gustav-scheel"
+    }
+  ],
+  "homepage": "https://vinylplanner.tapetownstudio.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Tapetown-Audio/vinyl-side-planner.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src/"
+  ],
+  "scripts": {
+    "test": "node --test test/vinyl-side-planner.test.js"
+  },
+  "keywords": [
+    "vinyl",
+    "lacquer-cutting",
+    "mastering",
+    "cassette",
+    "tracklist",
+    "sequencing",
+    "inner-groove-distortion",
+    "wav",
+    "audio-engineering",
+    "tapetown-studio"
+  ],
+  "license": "MIT"
+}

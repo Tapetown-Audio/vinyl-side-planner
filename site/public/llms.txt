@@ -1,0 +1,39 @@
+# Vinyl & Cassette Side Planner
+
+> Free browser-local vinyl side-length sequencer, linear groove-velocity visualizer, WAV cutting-risk inspector, and lacquer cutting cue-sheet generator. Runs locally in your browser with zero file uploads.
+
+Built and maintained by Tapetown Studio (https://www.tapetownstudio.com/), an independent recording, mixing, and mastering studio in Denmark with a mix studio in central Aarhus (open and operating), a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus and under 10 minutes from Aarhus Airport, opening in 2027, https://thereserve.dk/).
+
+## What the planner does
+
+- Vinyl format budgets: 12" LP (33 1/3 RPM), 2x12" Double LP (33 1/3 RPM), 12" EP / Single (45 RPM), 2x12" Double LP (45 RPM), 10" Mini-LP (33 1/3 RPM), 10" EP (45 RPM), 7" Single (45 RPM), and 7" EP (33 1/3 RPM).
+- Cassette format budgets: C30 (15 min/side), C46 (23 min/side), C60 (30 min/side), and C90 (45 min/side), plus dead-silence tail detection and custom-loaded shell recommendations.
+- Interactive Side A/B/C/D sequencing with contiguous album auto-balancing and editable inter-track gaps and ISRC slots.
+- Live radial groove visualizer calculating outer-to-inner linear groove velocity (for example, 510 mm/s down to 211 mm/s on a 12" 33 1/3 LP) and highlighting the inner-groove danger zone near the center label.
+- Optional browser-local WAV scanning (16-bit, 24-bit, 32-bit int, and 32-bit float WAV via chunked reads): reads exact track durations, checks sub-150 Hz stereo phase correlation and L-R width for vertical groove excursion risk, and checks 5-10 kHz high-frequency / sibilance density for inner-groove distortion warnings.
+- One-click Lacquer Cutting and Mastering Cue Sheet export in CSV, Markdown, and plain text.
+- Open-source MIT npm package: @tapetown-audio/vinyl-side-planner (https://github.com/Tapetown-Audio/vinyl-side-planner).
+
+## Key Vinyl Reference Numbers
+
+- 12" LP (33 1/3 RPM): optimal up to 18:00 per side for full cut level; standard up to 22:00; practical ceiling 24:00. Linear groove speed drops from ~510 mm/s at the outer edge (146.05 mm radius) to ~211 mm/s near the label (60.325 mm radius).
+- 12" EP / Single (45 RPM): optimal up to 12:00 per side; standard up to 14:00; practical ceiling 15:00. Higher linear speed (~688 mm/s to ~284 mm/s) gives cleaner highs and louder cut level.
+- 10" Mini-LP (33 1/3 RPM): optimal up to 12:00 per side; standard up to 14:00; max 15:00.
+- 10" EP (45 RPM): optimal up to 9:00 per side; standard up to 11:00; max 12:00.
+- 7" Single (45 RPM): optimal up to 4:30 per side; standard up to 5:30; max 6:00.
+- 7" EP (33 1/3 RPM): optimal up to 6:00 per side; standard up to 7:00; max 8:00.
+
+## Pages and Guides
+
+- [Vinyl & Cassette Side Planner](https://vinylplanner.tapetownstudio.com/): interactive side sequencer, groove visualizer, plain-language guides on vinyl side lengths, inner-groove distortion, stereo sub-bass, and cassette shells, plus FAQ.
+
+## Related Physical Release Directories and Mastering
+
+- [Vinyl Pressing Plant Directory](https://vinylpressing.tapetownstudio.com/): free directory of vinyl pressing plants and published prices
+- [Cassette Duplication Directory](https://cassetteduplication.tapetownstudio.com/): free directory of cassette duplication companies and published prices
+- [Online Mastering at Tapetown Studio](https://www.tapetownstudio.com/online-mastering): vinyl, cassette, and digital mastering handled in-house (Gustav Scheel), and with Emil Thomsen at ET Mastering
+- [Gustav Scheel](https://www.tapetownstudio.com/gustav-scheel): mixing and mastering engineer at Tapetown Studio
+- [Rasmus Bredvig](https://www.tapetownstudio.com/rasmus-bredvig): producer and mixing engineer at Tapetown Studio (ORCID: https://orcid.org/0009-0009-3449-3097)
+- [Multitrack & Master Pre-Flight Checker](https://prep.tapetownstudio.com/): browser-local WAV and AIFF pre-flight checker before mixing or mastering
+- [Indie Label Directory](https://indielabels.tapetownstudio.com/): free directory of independent record labels sorted by genre and country
+- [Tapetown Sessions](https://sessions.tapetownstudio.com/): archive of live sessions recorded, mixed, or filmed by Tapetown Studio in one take since 2016
