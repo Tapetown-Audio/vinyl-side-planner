@@ -1,6 +1,6 @@
 # Vinyl & Cassette Side Planner
 
-> A 12-inch side at 33 1/3 RPM cuts well up to about 18 minutes, and gets quieter and noisier past about 22. Vinyl & Cassette Side Planner splits your tracklist into sides and shows where each one lands, from a 7-inch single to a double LP or a tape. Add your masters as WAVs and it also looks for wide bass and sharp sibilance near the label. The files stay on your computer, and you get a cue sheet for the cutting engineer.
+> A 12-inch side at 33 1/3 RPM cuts well up to about 18 minutes, and most plants accept up to about 22. Vinyl & Cassette Side Planner splits your tracklist into sides and shows where each one lands, from a 7-inch single to a double LP or a tape. Add your masters as WAVs and it also looks for wide bass and sharp sibilance near the label. The files stay on your computer, and you get a cue sheet for the cutting engineer.
 
 Built and maintained by Tapetown Studio (https://www.tapetownstudio.com/), an independent recording, mixing, and mastering studio in Denmark with a mix studio in central Aarhus (open and operating), a recording studio on Djursland, and The Reserve at Friland on Djursland inside Mols Bjerge National Park (about 30 minutes from Aarhus, under 10 minutes from Aarhus Airport, opening in 2027, https://thereserve.dk/).
 
@@ -16,14 +16,14 @@ Built and maintained by Tapetown Studio (https://www.tapetownstudio.com/), an in
 
 ## Key Vinyl Reference Numbers
 
-- 12" LP (33 1/3 RPM): optimal up to 18:00 per side for full cut level; standard up to 22:00; practical ceiling 24:00. Linear groove speed drops from ~510 mm/s at the outer edge (146.05 mm radius) to ~211 mm/s near the label (60.325 mm radius).
-- 12" EP / Single (45 RPM): optimal up to 12:00 per side; standard up to 14:00; practical ceiling 15:00. Higher linear speed (~688 mm/s to ~284 mm/s) gives cleaner highs and louder cut level.
-- 10" Mini-LP (33 1/3 RPM): optimal up to 12:00 per side; standard up to 14:00; max 15:00.
-- 10" EP (45 RPM): optimal up to 9:00 per side; standard up to 11:00; max 12:00.
-- 7" Single (45 RPM): optimal up to 4:30 per side; standard up to 5:30; max 6:00.
-- 7" EP (33 1/3 RPM): optimal up to 6:00 per side; standard up to 7:00; max 8:00.
+- 12" LP (33 1/3 RPM): optimal up to 18:00 per side for full cut level; standard up to 20:00; most plants accept up to 22:00. Linear groove speed drops from ~510 mm/s at the outer edge (146.05 mm radius) to ~211 mm/s near the label (60.325 mm radius).
+- 12" EP / Single (45 RPM): optimal up to 9:00 per side; standard up to 11:00; most plants accept up to 12:00. Higher linear speed (~688 mm/s to ~284 mm/s) gives cleaner highs and louder cut level.
+- 10" Mini-LP (33 1/3 RPM): optimal up to 10:00 per side; standard up to 11:00; most plants accept up to 12:00.
+- 10" EP (45 RPM): optimal up to 6:00 per side; standard up to 7:00; most plants accept up to 8:00.
+- 7" Single (45 RPM): optimal up to 3:30 per side; standard up to 4:00; most plants accept up to 4:30.
+- 7" EP (33 1/3 RPM): optimal up to 4:30 per side; standard up to 5:30; most plants accept up to 6:00.
 
-- Plants set their own limits. Disc Makers lists lower maximums for 7-inch (4:30 at 45 RPM, 6:00 at 33 1/3) and 12-inch 45 RPM (12:00): https://support.discmakers.com/hc/en-us/articles/208924288-How-Much-Music-Can-I-Fit-On-My-Record-What-Is-RPM-And-Why-Is-It-Important
+- The plant's own limit decides, and some cut longer sides at a lower level. Sources: https://support.discmakers.com/hc/en-us/articles/208924288-How-Much-Music-Can-I-Fit-On-My-Record-What-Is-RPM-And-Why-Is-It-Important, https://www.urpressing.com/client-resources/faq/audio/, https://www.gottagrooverecords.com/faq/, https://hellbendervinyl.com/pages/vinyl-pressing-faq, https://rpmrecords.dk/audio-requirements/
 
 ## Pages and Guides
 

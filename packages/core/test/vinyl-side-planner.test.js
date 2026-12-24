@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import {
   FORMATS,
@@ -106,10 +107,10 @@ test("Format catalog covers 12/10/7 inch vinyl, 2xLP, and C30/C46/C60/C90 casset
   assert.deepEqual(getFormat("12-33").sides, ["A", "B"]);
   assert.deepEqual(getFormat("2xlp-12-33").sides, ["A", "B", "C", "D"]);
   assert.equal(getFormat("12-33").optimalSec, 18 * 60);
-  assert.equal(getFormat("12-33").standardSec, 22 * 60);
-  assert.equal(getFormat("12-33").maxSec, 24 * 60);
-  assert.equal(getFormat("7-45").maxSec, 6 * 60);
-  assert.equal(getFormat("10-33").maxSec, 15 * 60);
+  assert.equal(getFormat("12-33").standardSec, 20 * 60);
+  assert.equal(getFormat("12-33").maxSec, 22 * 60);
+  assert.equal(getFormat("7-45").maxSec, 4.5 * 60);
+  assert.equal(getFormat("10-33").maxSec, 12 * 60);
   assert.equal(getFormat("cassette-c60").maxSec, 30 * 60);
   assert.throws(() => getFormat("unknown-format"), /Unknown format/);
 });
@@ -176,14 +177,15 @@ test("Vinyl side budgets classify optimal, standard, tight, over, and suggest 2x
   assert.equal(optSide.status, "optimal");
   assert.equal(optSide.estimatedCutLevelDb, 0);
 
-  const stdSide = analyzeSide("A", [{ title: "A1", durationSec: 20 * 60 }], "12-33");
+  const stdSide = analyzeSide("A", [{ title: "A1", durationSec: 19 * 60 }], "12-33");
   assert.equal(stdSide.status, "standard");
   assert.ok(stdSide.estimatedCutLevelDb < 0 && stdSide.estimatedCutLevelDb >= -2.0);
 
-  const tightSide = analyzeSide("A", [{ title: "A1", durationSec: 23 * 60 }], "12-33");
+  const tightSide = analyzeSide("A", [{ title: "A1", durationSec: 21 * 60 }], "12-33");
   assert.equal(tightSide.status, "tight");
   assert.ok(tightSide.warnings.some((w) => w.code === "SIDE_TIGHT"));
-  assert.ok(estimateCutLevelDb(23 * 60, FORMATS["12-33"]) <= -2.5);
+  assert.equal(estimateCutLevelDb(22 * 60, FORMATS["12-33"]), -1.7);
+  assert.equal(estimateCutLevelDb(24 * 60, FORMATS["12-33"]), -2.5);
 
   // 50-minute album stuffed onto 1xLP should fail and recommend 2xLP
   const longAlbum = Array.from({ length: 10 }, (_, i) => ({
@@ -197,15 +199,15 @@ test("Vinyl side budgets classify optimal, standard, tight, over, and suggest 2x
   assert.ok(rel.warnings.some((w) => w.code === "SIDE_OVER_MAX"));
   assert.ok(rel.warnings.some((w) => w.code === "SUGGEST_2XLP"));
 
-  // 7" 45 RPM over 6:00 fails
+  // 7" 45 RPM over 4:30 fails
   const overSeven = analyzeSide("A", [
     { title: "Single A", durationSec: 200 },
     { title: "Bonus A2", durationSec: 200 },
   ], "7-45");
   assert.equal(overSeven.status, "over");
 
-  // 10" 33 1/3 at 11:30 is optimal
-  const optTen = analyzeSide("A", [{ title: "Ten Inch", durationSec: 690 }], "10-33");
+  // 10" 33 1/3 at 9:30 is optimal
+  const optTen = analyzeSide("A", [{ title: "Ten Inch", durationSec: 570 }], "10-33");
   assert.equal(optTen.status, "optimal");
 });
 
@@ -471,3 +473,39 @@ test("Cassette cue-sheet exports include custom shell and omit vinyl groove colu
   assert.ok(txt.includes("Custom Shell:   C34"));
 });
 
+test("Vinyl maximums sit at what most plants accept, on the second", () => {
+  const limits = {
+    "7-33": 360, "7-45": 270,
+    "10-33": 720, "10-45": 480,
+    "12-33": 1320, "12-45": 720,
+    "2xlp-12-33": 1320, "2xlp-12-45": 720,
+  };
+  const vinylIds = Object.values(FORMATS).filter((f) => f.media === "vinyl").map((f) => f.id);
+  assert.deepEqual(vinylIds.sort(), Object.keys(limits).sort());
+  for (const [id, maxSec] of Object.entries(limits)) {
+    const f = FORMATS[id];
+    assert.equal(f.maxSec, maxSec, id);
+    assert.ok(f.optimalSec < f.standardSec && f.standardSec < f.maxSec, id);
+    const side = (durationSec) => analyzeSide("A", [{ title: "One", durationSec }], id);
+    assert.equal(side(maxSec - 1).status, "tight");
+    assert.equal(side(maxSec).status, "tight");
+    const over = side(maxSec + 1);
+    assert.equal(over.status, "over");
+    assert.match(over.warnings.find((w) => w.code === "SIDE_OVER_MAX").detail, /most plants accept/);
+    assert.ok(over.estimatedCutLevelDb < side(f.standardSec).estimatedCutLevelDb);
+  }
+});
+
+test("The page table and llms.txt give the same side lengths as the planner", () => {
+  const read = (name) => readFileSync(new URL(`../../../site/public/${name}`, import.meta.url), "utf8");
+  const rows = [...read("index.html").matchAll(/<td>(\d+)&quot; [^<]*\((33 1\/3|45) RPM\)<\/td>\s*<td class="num">([\d:]+) \/ side<\/td>\s*<td class="num">([\d:]+) \/ side<\/td>\s*<td class="num">([\d:]+) \/ side/g)];
+  assert.equal(rows.length, 6);
+  const llms = read("llms.txt");
+  for (const [, inch, rpm, ...shown] of rows) {
+    const f = FORMATS[`${inch}-${rpm === "45" ? "45" : "33"}`];
+    const planned = [f.optimalSec, f.standardSec, f.maxSec].map((v) => formatDuration(v));
+    assert.deepEqual(shown, planned, f.id);
+    const line = llms.split("\n").find((l) => l.startsWith(`- ${inch}"`) && l.includes(`(${rpm} RPM)`));
+    assert.deepEqual(line.match(/\d+:\d\d/g), planned, f.id);
+  }
+});
