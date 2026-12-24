@@ -23,7 +23,7 @@ Built and maintained by Tapetown Studio (https://www.tapetownstudio.com/), an in
 - 7" Single (45 RPM): optimal up to 4:30 per side; standard up to 5:30; max 6:00.
 - 7" EP (33 1/3 RPM): optimal up to 6:00 per side; standard up to 7:00; max 8:00.
 
-- Plants set their own limits. Disc Makers lists lower maximums for 7-inch (4:30 at 45 RPM, 6:00 at 33 1/3) and 12-inch 45 RPM (12:00): https://support.discmakers.com/hc/en-us/articles/208924288-Record-speeds-and-allowable-program-times-per-side
+- Plants set their own limits. Disc Makers lists lower maximums for 7-inch (4:30 at 45 RPM, 6:00 at 33 1/3) and 12-inch 45 RPM (12:00): https://support.discmakers.com/hc/en-us/articles/208924288-How-Much-Music-Can-I-Fit-On-My-Record-What-Is-RPM-And-Why-Is-It-Important
 
 ## Pages and Guides
 
