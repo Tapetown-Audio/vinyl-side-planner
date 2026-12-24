@@ -1,9 +1,11 @@
 # Vinyl & Cassette Side Planner (`@tapetown-audio/vinyl-side-planner`)
 
+A 12-inch side at 33 1/3 RPM cuts well up to about 18 minutes, and most plants accept up to about 22. Vinyl & Cassette Side Planner splits your tracklist into sides and shows where each one lands, from a 7-inch single to a double LP or a tape. Use it at [vinylplanner.tapetownstudio.com](https://vinylplanner.tapetownstudio.com/).
+
 Zero-dependency JavaScript/TypeScript library and browser-local web application for planning vinyl (12", 10", 7", 33 1/3 RPM, 45 RPM, 1xLP, 2xLP) and cassette (C30, C46, C60, C90) album sides before mastering and pressing.
 
 - **Web App:** `https://vinylplanner.tapetownstudio.com/` (100% browser-local, zero uploads, zero accounts, zero tracking)
-- **npm Package:** `@tapetown-audio/vinyl-side-planner` (`packages/core/`)
+- **Library:** `@tapetown-audio/vinyl-side-planner` (`packages/core/`). Not published on npm: clone the repository to use it.
 - **License:** MIT
 
 ## What It Solves
@@ -17,6 +19,7 @@ Independent bands and labels hit the same physical format traps right before vin
 
 ## Features
 
+- **Side limits:** The maximum per side is what most plants accept: 22:00 for a 12-inch at 33 1/3 and 12:00 at 45, 12:00 and 8:00 for a 10-inch, 6:00 and 4:30 for a 7-inch. The plant's own limit decides. Sources are in `packages/core/src/formats.js`.
 - **Format Budgets:** IEC 60098 vinyl dimensions (`12-33`, `2xlp-12-33`, `12-45`, `2xlp-12-45`, `10-33`, `10-45`, `7-45`, `7-33`) and IEC 60094 cassette shells (`cassette-c30`, `cassette-c46`, `cassette-c60`, `cassette-c90`).
 - **Radial Groove Velocity Model:** Computes per-track start/end radius (mm), outer-to-inner linear speed (mm/s), inner-groove danger zone flag, and estimated relative cut-level trim (dB).
 - **Contiguous Album Auto-Balancer:** Splits a tracklist across 2 or 4 sides while keeping track order intact and factoring in inner-groove sibilance as a tie-breaker.

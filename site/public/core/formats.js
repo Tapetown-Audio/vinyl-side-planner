@@ -4,6 +4,13 @@
  */
 
 export const FORMATS = Object.freeze({
+  // Vinyl maxSec is what most pressing plants accept per side. Each plant sets its own limit.
+  // optimalSec and standardSec are planning marks below it. Sources:
+  // https://support.discmakers.com/hc/en-us/articles/208924288-How-Much-Music-Can-I-Fit-On-My-Record-What-Is-RPM-And-Why-Is-It-Important
+  // https://www.urpressing.com/client-resources/faq/audio/
+  // https://www.gottagrooverecords.com/faq/
+  // https://hellbendervinyl.com/pages/vinyl-pressing-faq
+  // https://rpmrecords.dk/audio-requirements/
   "12-33": Object.freeze({
     id: "12-33",
     media: "vinyl",
@@ -21,11 +28,11 @@ export const FORMATS = Object.freeze({
     innerDangerRadiusMm: 78.0,
     innerDangerVelocityMmPerSec: 275,
     optimalSec: 18 * 60,
-    standardSec: 22 * 60,
-    maxSec: 24 * 60,
+    standardSec: 20 * 60,
+    maxSec: 22 * 60,
     defaultGapSec: 2,
     balanceWarnDiffSec: 210,
-    notes: "Full cut level up to 18:00 per side. Standard LP cut up to 22:00. Above 22:00 volume drops and inner grooves tighten.",
+    notes: "Full cut level up to 18:00 per side. Most plants accept up to 22:00, a bit quieter. Your plant's own limit decides.",
   }),
 
   "2xlp-12-33": Object.freeze({
@@ -45,11 +52,11 @@ export const FORMATS = Object.freeze({
     innerDangerRadiusMm: 78.0,
     innerDangerVelocityMmPerSec: 275,
     optimalSec: 18 * 60,
-    standardSec: 22 * 60,
-    maxSec: 24 * 60,
+    standardSec: 20 * 60,
+    maxSec: 22 * 60,
     defaultGapSec: 2,
     balanceWarnDiffSec: 210,
-    notes: "Four sides (A/B/C/D) for albums longer than 42-44 minutes or records that need loud, open grooves.",
+    notes: "Four sides (A/B/C/D) for albums longer than 44 minutes or records that need loud, open grooves.",
   }),
 
   "12-45": Object.freeze({
@@ -68,12 +75,12 @@ export const FORMATS = Object.freeze({
     labelRadiusMm: 50.0,
     innerDangerRadiusMm: 72.0,
     innerDangerVelocityMmPerSec: 340,
-    optimalSec: 12 * 60,
-    standardSec: 14 * 60,
-    maxSec: 15 * 60,
+    optimalSec: 9 * 60,
+    standardSec: 11 * 60,
+    maxSec: 12 * 60,
     defaultGapSec: 2,
     balanceWarnDiffSec: 180,
-    notes: "Higher linear speed gives stronger bass, higher level, and cleaner highs. Keep each side at or below 12:00 when possible.",
+    notes: "Higher linear speed gives stronger bass, higher level, and cleaner highs. Most plants accept up to 12:00 per side, and some go to 14:00 or 15:00.",
   }),
 
   "2xlp-12-45": Object.freeze({
@@ -92,9 +99,9 @@ export const FORMATS = Object.freeze({
     labelRadiusMm: 50.0,
     innerDangerRadiusMm: 72.0,
     innerDangerVelocityMmPerSec: 340,
-    optimalSec: 12 * 60,
-    standardSec: 14 * 60,
-    maxSec: 15 * 60,
+    optimalSec: 9 * 60,
+    standardSec: 11 * 60,
+    maxSec: 12 * 60,
     defaultGapSec: 2,
     balanceWarnDiffSec: 180,
     notes: "Four 45 RPM sides for 35-48 minute albums where maximum groove speed and clean highs matter.",
@@ -116,12 +123,12 @@ export const FORMATS = Object.freeze({
     labelRadiusMm: 50.0,
     innerDangerRadiusMm: 76.0,
     innerDangerVelocityMmPerSec: 265,
-    optimalSec: 12 * 60,
-    standardSec: 14 * 60,
-    maxSec: 15 * 60,
+    optimalSec: 10 * 60,
+    standardSec: 11 * 60,
+    maxSec: 12 * 60,
     defaultGapSec: 2,
     balanceWarnDiffSec: 150,
-    notes: "Smaller outer diameter than a 12-inch disc means lower outer speed (~421 mm/s). Aim for 12:00 or less per side.",
+    notes: "Smaller outer diameter than a 12-inch disc means lower outer speed (~421 mm/s). Most plants accept up to 12:00 per side.",
   }),
 
   "10-45": Object.freeze({
@@ -140,12 +147,12 @@ export const FORMATS = Object.freeze({
     labelRadiusMm: 50.0,
     innerDangerRadiusMm: 72.0,
     innerDangerVelocityMmPerSec: 340,
-    optimalSec: 9 * 60,
-    standardSec: 11 * 60,
-    maxSec: 12 * 60,
+    optimalSec: 6 * 60,
+    standardSec: 7 * 60,
+    maxSec: 8 * 60,
     defaultGapSec: 2,
     balanceWarnDiffSec: 120,
-    notes: "Punchy EP format with higher linear speed than 10-inch 33 1/3. Keep sides around 9:00 for full cut level.",
+    notes: "Punchy EP format with higher linear speed than 10-inch 33 1/3. Fewer plants list a limit for it, so ask yours before you go past 8:00.",
   }),
 
   "7-45": Object.freeze({
@@ -164,12 +171,12 @@ export const FORMATS = Object.freeze({
     labelRadiusMm: 46.0,
     innerDangerRadiusMm: 61.0,
     innerDangerVelocityMmPerSec: 288,
-    optimalSec: 4.5 * 60,
-    standardSec: 5.5 * 60,
-    maxSec: 6 * 60,
+    optimalSec: 3.5 * 60,
+    standardSec: 4 * 60,
+    maxSec: 4.5 * 60,
     defaultGapSec: 2,
     balanceWarnDiffSec: 90,
-    notes: "Standard 7-inch single speed. Optimal cut up to 4:30 per side; hard ceiling near 6:00.",
+    notes: "Standard 7-inch single speed. Most plants accept up to 4:30 per side, and some go to 5:00 or 6:00.",
   }),
 
   "7-33": Object.freeze({
@@ -188,12 +195,12 @@ export const FORMATS = Object.freeze({
     labelRadiusMm: 46.0,
     innerDangerRadiusMm: 63.0,
     innerDangerVelocityMmPerSec: 220,
-    optimalSec: 6 * 60,
-    standardSec: 7 * 60,
-    maxSec: 8 * 60,
+    optimalSec: 4.5 * 60,
+    standardSec: 5.5 * 60,
+    maxSec: 6 * 60,
     defaultGapSec: 2,
     balanceWarnDiffSec: 90,
-    notes: "Lowest groove speed of any vinyl format (~293 mm/s down to ~188 mm/s). Keep high frequencies controlled and sides under 6:00 when possible.",
+    notes: "Lowest groove speed of any vinyl format (~293 mm/s down to ~188 mm/s). Keep high frequencies controlled. Most plants accept up to 6:00 per side.",
   }),
 
   "cassette-c30": Object.freeze({

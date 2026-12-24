@@ -47,6 +47,8 @@ export function computeUsedRadialFraction(totalSec, format) {
 
 /**
  * Estimate relative cutting level trim (dB) compared to a full-level optimal side cut.
+ * The same groove area shared by more minutes leaves less room per turn, so groove width,
+ * and with it level, falls with playing time. Rough estimate, floored at -7 dB.
  *
  * @param {number} totalSec
  * @param {object} format
@@ -54,16 +56,8 @@ export function computeUsedRadialFraction(totalSec, format) {
  */
 export function estimateCutLevelDb(totalSec, format) {
   if (format.media !== "vinyl" || totalSec <= format.optimalSec) return 0;
-  if (totalSec <= format.standardSec) {
-    const t = (totalSec - format.optimalSec) / Math.max(1, format.standardSec - format.optimalSec);
-    return -Math.round(t * 2.0 * 10) / 10; // 0 to -2.0 dB
-  }
-  if (totalSec <= format.maxSec) {
-    const t = (totalSec - format.standardSec) / Math.max(1, format.maxSec - format.standardSec);
-    return -Math.round((2.0 + t * 2.5) * 10) / 10; // -2.0 to -4.5 dB
-  }
-  const overRatio = Math.min(1, (totalSec - format.maxSec) / 240);
-  return -Math.round((4.5 + overRatio * 2.5) * 10) / 10; // -4.5 to -7.0 dB
+  const db = 20 * Math.log10(format.optimalSec / totalSec);
+  return Math.max(-7, Math.round(db * 10) / 10) || 0;
 }
 
 /**
@@ -124,7 +118,7 @@ export function analyzeSide(sideId, tracks, formatOrId, options = {}) {
       side: sideId,
       title: `Side ${sideId} exceeds ${formatDuration(format.maxSec)} limit (${formatDuration(totalSec)})`,
       detail: format.media === "vinyl"
-        ? `Side ${sideId} is ${formatDuration(totalSec - format.maxSec)} over the practical ${format.shortName} ceiling. Cutting level drops sharply and grooves may risk skipping or groove echo.`
+        ? `Side ${sideId} is ${formatDuration(totalSec - format.maxSec)} over what most plants accept for ${format.shortName}. Some plants cut longer sides at a lower level, so ask yours.`
         : `Side ${sideId} exceeds the ${formatDuration(format.maxSec)} cassette tape capacity by ${formatDuration(totalSec - format.maxSec)}.`,
       fix: format.media === "vinyl"
         ? "Move tracks to another side, switch to a 2xLP format, or trim total length."
@@ -137,10 +131,10 @@ export function analyzeSide(sideId, tracks, formatOrId, options = {}) {
       side: sideId,
       title: `Side ${sideId} is tight (${formatDuration(totalSec)} / ${formatDuration(format.maxSec)} max)`,
       detail: format.media === "vinyl"
-        ? `Past the standard ${formatDuration(format.standardSec)} mark on ${format.shortName}. Expect roughly ${estimateCutLevelDb(totalSec, format).toFixed(1)} dB lower cut level and tighter inner grooves.`
+        ? `Past the standard ${formatDuration(format.standardSec)} mark on ${format.shortName}. Expect roughly ${Math.abs(estimateCutLevelDb(totalSec, format)).toFixed(1)} dB lower cut level and tighter inner grooves.`
         : `Side ${sideId} leaves less than 15 seconds of tape margin before the leader.`,
       fix: format.media === "vinyl"
-        ? "If this record needs punchy bass and loud cut level, aim for 18:00-22:00 per side or consider a 2xLP."
+        ? `If this record needs punchy bass and loud cut level, aim for ${formatDuration(format.optimalSec)} to ${formatDuration(format.standardSec)} per side or use more sides.`
         : "Confirm exact shell length with your duplicator before ordering.",
     });
   }
@@ -362,17 +356,15 @@ export function analyzeRelease(tracks, formatId, options = {}) {
 
   // Suggest 2xLP when 1xLP is over capacity
   let suggestedFormatId = null;
-  if (format.id === "12-33" && (totalSec > format.maxSec * 2 || sides.some((s) => s.status === "over"))) {
-    if (totalSec > format.standardSec * 2) {
-      suggestedFormatId = "2xlp-12-33";
-      releaseWarnings.push({
-        code: "SUGGEST_2XLP",
-        severity: "info",
-        title: `Album length (${formatDuration(totalSec)}) fits cleaner on a 2xLP`,
-        detail: `Total runtime is over the comfortable 1xLP budget (${formatDuration(format.standardSec * 2)}). Switching to 2x12" (Sides A/B/C/D) restores full cut level and open inner grooves.`,
-        fix: "Try switching format to 2x12\" Double LP (33 1/3 RPM) and running Auto-balance.",
-      });
-    }
+  if (format.id === "12-33" && totalSec > format.maxSec * 2) {
+    suggestedFormatId = "2xlp-12-33";
+    releaseWarnings.push({
+      code: "SUGGEST_2XLP",
+      severity: "info",
+      title: `Album length (${formatDuration(totalSec)}) fits cleaner on a 2xLP`,
+      detail: `Total runtime is over what most plants accept on two sides (${formatDuration(format.maxSec * 2)}). Switching to 2x12" (Sides A/B/C/D) restores full cut level and open inner grooves.`,
+      fix: "Try switching format to 2x12\" Double LP (33 1/3 RPM) and running Auto-balance.",
+    });
   } else if (format.id === "12-45" && totalSec > format.maxSec * 2) {
     suggestedFormatId = "2xlp-12-45";
   }

@@ -574,3 +574,10 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Phones: no sideways page scroll */
+@media screen and (max-width: 640px) {
+  .disc-card { min-width: 0; max-width: 100%; }
+  .disc-meta.num, .cassette-row-head.num { white-space: normal; }
+  .cassette-row-head { flex-wrap: wrap; }
+}
