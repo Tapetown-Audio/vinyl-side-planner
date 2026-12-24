@@ -1,9 +1,11 @@
 # Vinyl & Cassette Side Planner (`@tapetown-audio/vinyl-side-planner`)
 
+A 12-inch side at 33 1/3 RPM cuts well up to about 18 minutes, and gets quieter and noisier past about 22. Vinyl & Cassette Side Planner splits your tracklist into sides and shows where each one lands, from a 7-inch single to a double LP or a tape. Use it at [vinylplanner.tapetownstudio.com](https://vinylplanner.tapetownstudio.com/).
+
 Zero-dependency JavaScript/TypeScript library and browser-local web application for planning vinyl (12", 10", 7", 33 1/3 RPM, 45 RPM, 1xLP, 2xLP) and cassette (C30, C46, C60, C90) album sides before mastering and pressing.
 
 - **Web App:** `https://vinylplanner.tapetownstudio.com/` (100% browser-local, zero uploads, zero accounts, zero tracking)
-- **npm Package:** `@tapetown-audio/vinyl-side-planner` (`packages/core/`)
+- **Library:** `@tapetown-audio/vinyl-side-planner` (`packages/core/`). Not published on npm: clone the repository to use it.
 - **License:** MIT
 
 ## What It Solves
